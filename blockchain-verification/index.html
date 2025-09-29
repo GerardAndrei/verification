@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tamper-Proof Financial Report Verification</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="company-info">
+                    <h1>CYBERNEX INNOVATE</h1>
+                    <p>Document Verification System</p>
+                </div>
+                <div class="security-badge">
+                    <i class="fi fi-rr-shield-check"></i>
+                    <span>BLOCKCHAIN SECURED</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Loading State -->
+        <div id="loading" class="loading-state">
+            <div class="spinner"></div>
+            <p>Verifying document authenticity...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="error" class="error-state" style="display: none;">
+            <div class="error-icon">
+                <i class="fi fi-rr-cross-circle"></i>
+            </div>
+            <h2>Document Not Found</h2>
+            <p>The requested document could not be verified. Please check the QR code and try again.</p>
+        </div>
+
+        <!-- Verification Results -->
+        <div id="verified" class="verification-results" style="display: none;">
+            <!-- Status Banner -->
+            <div class="status-banner verified">
+                <div class="status-icon">
+                    <i class="fi fi-rr-shield-check"></i>
+                </div>
+                <div class="status-text">
+                    <h2>ORIGINAL - TAMPER-PROOF FINANCIAL REPORT</h2>
+                    <p>This document has been cryptographically verified and stored on the Solana blockchain</p>
+                </div>
+            </div>
+
+            <!-- Blockchain Verification Details -->
+            <div class="verification-details">
+                <h3>Blockchain Verification Details</h3>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <label>Document Hash:</label>
+                        <span id="documentHash" class="hash-value">Loading...</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Transaction ID:</label>
+                        <span id="transactionId" class="transaction-value">Loading...</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Timestamp:</label>
+                        <span id="timestamp">Loading...</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Network:</label>
+                        <span>Solana Devnet</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Status:</label>
+                        <span class="status-verified">✓ VERIFIED</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Viewer -->
+            <div class="document-viewer">
+                <div class="document-header">
+                    <h3>Original Financial Report</h3>
+                    <div class="document-actions">
+                        <button id="printBtn" class="btn-primary">
+                            <i class="fi fi-rr-print"></i>
+                            Print Document
+                        </button>
+                        <a id="solanaExplorerBtn" href="#" target="_blank" class="btn-secondary">
+                            <i class="fi fi-rr-link"></i>
+                            View on Solana Explorer
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- PDF Viewer Container -->
+                <div class="pdf-container">
+                    <embed id="pdfViewer" src="" type="application/pdf" width="100%" height="600px">
+                    <div id="pdfFallback" class="pdf-fallback" style="display: none;">
+                        <p>PDF viewer not supported. Please use the print button to view the document.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Notice -->
+            <div class="security-notice">
+                <div class="notice-icon">
+                    <i class="fi fi-rr-info"></i>
+                </div>
+                <div class="notice-content">
+                    <h4>Security Information</h4>
+                    <ul>
+                        <li>This document is cryptographically hashed and stored on the Solana blockchain</li>
+                        <li>Any tampering or modification would result in a different hash, making it immediately detectable</li>
+                        <li>The document can only be printed, not edited or downloaded to prevent unauthorized changes</li>
+                        <li>Verification can be independently confirmed on the Solana blockchain explorer</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tampered Document State -->
+        <div id="tampered" class="verification-results tampered-state" style="display: none;">
+            <div class="status-banner tampered">
+                <div class="status-icon">
+                    <i class="fi fi-rr-cross-circle"></i>
+                </div>
+                <div class="status-text">
+                    <h2>DOCUMENT TAMPERED - NOT AUTHENTIC</h2>
+                    <p>This document has been modified and cannot be verified against blockchain records</p>
+                </div>
+            </div>
+            
+            <div class="tamper-warning">
+                <h3>⚠️ Security Warning</h3>
+                <p>The document hash does not match the blockchain records. This indicates the document has been tampered with or corrupted.</p>
+                <p>Please request a new copy of the original document from the issuer.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 CyberNex Innovate - Blockchain Document Verification System</p>
+        <p>Powered by Solana Blockchain Technology</p>
+    </footer>
+
+    <script src="verification.js"></script>
+</body>
+</html>
